@@ -1,0 +1,69 @@
+# 예일교회 홈페이지
+
+**운영 주소:** https://soan1631.github.io/yeil-church/
+**저장소:** https://github.com/soan1631/yeil-church (GitHub Pages · `main` 브랜치 루트)
+
+정적 홈페이지입니다. `index.html` 하나와 `assets/` 폴더만 있으면 GitHub Pages·Cloudflare Pages 어디에나 그대로 올릴 수 있습니다.
+
+## 업데이트 방법 (GitHub Pages)
+
+1. 이 저장소의 `index.html`(또는 `assets/`의 사진)을 엽니다. GitHub 웹에서 파일을 눌러 연필(Edit) 버튼으로 바로 고칠 수 있습니다.
+2. 아래 해당 절의 위치를 찾아 내용을 바꿉니다.
+3. `main` 브랜치에 커밋하면 1~2분 안에 https://soan1631.github.io/yeil-church/ 에 반영됩니다.
+   PC에서 바꿀 때는 저장소 폴더에서 `git add . && git commit -m "주보 업데이트" && git push` 를 실행합니다.
+4. 반영이 늦어 보이면 브라우저 새로고침(모바일은 캐시 비우기)을 한 번 해 보세요.
+
+## 페이지 구성
+
+- 상단 메뉴: **교회소개**(하위 메뉴: 교회비전 `#about` · 교회 연혁 `#history` · 예배안내 `#worship` · 오시는 길 `#location`) · **주보** · **예일 스토리**
+  - PC에서는 `교회소개`에 마우스를 올리거나 클릭하면 하위 메뉴가 펼쳐지고, `Esc`·바깥 클릭으로 닫힙니다.
+  - 모바일(960px 이하)은 `메뉴` 버튼 → `교회소개`를 누르면 하위 메뉴 4개가 펼쳐집니다.
+- 설교말씀(영상) 구역과 섬기는 사람들 사진 구역은 사용하지 않습니다. (담임목사 인사는 사진 없이 글로만 들어갑니다.)
+- 교회 연혁(`#history`): 교회소개 아래 가로 타임라인(모바일에서는 세로 목록)입니다.
+- 예일 스토리: 교회 사진·가족행사·교제 나눔을 모은 사진 탭입니다. 분류 탭(전체 · 절기예배 · 가족행사 · 교제·나눔)과 사진 크게 보기(좌우 이동)가 있습니다.
+
+## 교회 연혁 업데이트
+
+1. `index.html`에서 `<!-- 연혁 수정 시작 -->` ~ `<!-- 연혁 수정 끝 -->` 사이를 찾습니다.
+2. 지금 들어 있는 5개 항목(1998 · 2005 · 2016 · 2022 · 2026)은 **예시**입니다. 각 `<li class="tl-row">` 안의 연도(`tl-year`)·제목(`strong`)·설명(`p`)을 실제 연혁으로 바꿉니다.
+3. 항목을 늘리거나 줄이면 타임라인 열 수가 자동으로 맞춰집니다(PC 가로 5열 기준으로 보기 좋으며, 6개 이상이면 6열로 좁아집니다).
+
+## 주보 업데이트 (5줄)
+
+1. `index.html`에서 `<!-- 주보 수정 시작 -->` ~ `<!-- 주보 수정 끝 -->` 사이를 찾습니다.
+2. 이번 주 카드에서 **주일 날짜 · 주일명(`data-bf="week"`) · 설교 제목(`data-bf="title"`) · 성경본문(`data-bf="scripture"`) · 교회 소식 3줄**을 바꿉니다. (오른쪽 위 `sec-head`의 날짜와 표지 `12.27`도 함께 바꿔 주세요.)
+3. '주보 펼쳐 보기' 화면은 카드에 적힌 글을 그대로 읽어 보여 주므로 따로 고칠 곳이 없습니다.
+4. 지난 주보는 `archive-list` 맨 위에 한 줄을 복사해 추가하고, 그 줄의 `data-date`·`data-week`·`data-title`·`data-scripture`도 함께 바꿉니다.
+5. 주보 이미지(PDF·사진)를 연결할 때는 `assets/bulletin/` 폴더에 파일을 넣고, `주보 펼쳐 보기` 버튼 옆에 `<a href="assets/bulletin/파일명">` 링크를 답니다.
+
+## 예일 스토리 사진 업데이트
+
+1. 사진 파일을 `assets/` 폴더에 넣습니다. (가로 1200px 안팎, 4:3 비율 권장 — 4:3에 맞춰 자동으로 잘려 보입니다.)
+2. `index.html`의 `<!-- ================= 예일 스토리 ================= -->` 안 `fam-grid` 목록에서 기존 사진 한 줄을 복사해 추가합니다.
+3. 그 줄에서 아래 값을 바꿉니다.
+   - 사진 경로와 설명: `<img src="assets/사진파일.jpg" alt="사진 설명">`
+   - 분류: `<li class="fam-item" data-cat="...">` 와 버튼의 `data-cat` — `season` 절기예배 · `event` 가족행사 · `share` 교제·나눔
+   - 제목·설명: `data-title` / `data-desc` 와 안쪽 `<em>`(분류 이름) · `<strong>`(제목) · `<span>`(설명)
+4. 필터 탭과 크게 보기(이전/다음, 좌우 키)는 목록을 그대로 읽으므로 따로 고칠 곳이 없습니다.
+5. 지금 들어 있는 예배당(`hero.jpg`)과 예일 스토리 사진 3장(`gallery-1.jpg`~`gallery-3.jpg`)은 분위기 연출용 생성 이미지입니다. 실제 사진이 생기면 같은 파일명으로 바꿔 넣거나 목록에서 교체하면 됩니다.
+
+## 확정 후 한 번만 바꿀 것
+
+- 예배 시간(빠른 안내 4칸 · 예배안내 표 · 주보 순서 · 푸터 · JSON-LD의 `openingHoursSpecification`)
+- 담임목사 성함(`○○○`), 연락처(`053-000-0000`), 헌금 계좌(`○○은행 000-000-000000`)
+- 새 예배처 주소와 지도 링크(네이버·카카오), JSON-LD `address` / `areaServed`
+- 교회 연혁 실제 연도와 문구(`#history` 타임라인)
+- 자체 도메인(예: `yeilchurch.kr`)을 연결하면 `index.html` 상단의 `canonical` · `og:url` · `og:image`, JSON-LD의 `url`, `robots.txt`와 `sitemap.xml`의 주소를 새 도메인으로 바꿉니다. 지금은 배포 주소 `https://soan1631.github.io/yeil-church/` 로 되어 있습니다.
+
+## 고신 엠블럼에 관한 메모
+
+- 헤더·푸터의 엠블럼(`assets/kosin-emblem.svg`, `assets/kosin-favicon.svg`)은 **고신총회 공식 홈페이지(kosin.org)의 공개 헤더 마크**에서 추출·벡터화한 것입니다. 원본 이미지는 `assets/kosin-logo-official-header.gif`에 함께 두었습니다.
+- 총회 자료실의 공식 AI 파일 5종(`고신총회 엠블럼시그니춰.ai` 등)은 게시판 로그인이 필요해 내려받지 못했습니다. AI 파일을 받으시면 SVG/PNG로 내보내 이 파일들을 교체하면 됩니다.
+- 엠블럼 색상은 공개 마크의 파랑(`#005FAF`)을 그대로 썼습니다.
+
+## 파일
+
+- `index.html` — 홈페이지 본문 (Google Fonts Hahmlet + jsDelivr Pretendard 불러옴, SEO 메타·JSON-LD 포함)
+- `robots.txt` · `sitemap.xml` — 검색엔진용 (사이트맵: https://soan1631.github.io/yeil-church/sitemap.xml)
+- `.nojekyll` — GitHub Pages가 Jekyll 처리 없이 올린 파일을 그대로 서빙하도록 두는 빈 파일 (지우지 마세요)
+- `assets/` — `hero.jpg`, `gallery-1.jpg`(절기예배), `gallery-2.jpg`(가족행사), `gallery-3.jpg`(교제·나눔), `kosin-emblem.svg`, `kosin-favicon.svg`, `kosin-logo-official-header.gif`, `bulletin/`

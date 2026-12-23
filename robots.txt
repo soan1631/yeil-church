@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soan1631.github.io/yeil-church/sitemap.xml
