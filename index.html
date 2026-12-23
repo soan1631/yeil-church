@@ -364,6 +364,44 @@
     .tl-body p{font-size:13.5px; line-height:1.72;}
   }
 
+  /* ---------- people ---------- */
+  .people{background:var(--ivory);}
+  .people-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(30px, 3.6vw, 52px) clamp(20px, 2.2vw, 32px); align-items:stretch;}
+  .person-card{min-width:0; display:flex; flex-direction:column;}
+  .person-photo{position:relative; margin:0; aspect-ratio:4/5; background:var(--stone); border:1px solid var(--line-strong); overflow:hidden;}
+  .person-photo::before{content:""; position:absolute; left:24%; right:24%; top:20%; bottom:0; border:1px solid var(--line-strong); border-bottom:0; border-radius:999px 999px 0 0; pointer-events:none;}
+  .person-photo::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(20,33,61,.04); pointer-events:none;}
+  .person-glyph{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding-bottom:12%;}
+  .person-glyph svg{width:15px; height:17px; color:var(--kosin); opacity:.5;}
+  .person-glyph b{font-family:var(--serif); font-size:clamp(2.1rem, 3.2vw, 2.85rem); font-weight:500; line-height:1; letter-spacing:0; color:var(--navy); opacity:.82;}
+  .person-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top;}
+  .person-photo:has(img)::before, .person-photo:has(img) .person-glyph{display:none;}
+  .person-body{padding:20px 2px 0;}
+  .person-role{display:block; font-size:12.5px; font-weight:600; letter-spacing:.12em; color:var(--brass);}
+  .person-name{margin:8px 0 0; font-size:clamp(1.22rem, 1.55vw, 1.42rem); line-height:1.4; font-weight:600; color:var(--navy);}
+  .person-name .ph{font-family:var(--serif); font-weight:500; color:var(--muted-2); opacity:.9;}
+  .person-desc{margin:8px 0 0; font-size:14px; line-height:1.75; color:var(--muted);}
+  .people-note{grid-column:span 2; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:12px; padding:clamp(26px, 3vw, 42px); background:var(--stone); border:1px solid var(--line);}
+  .people-note h3{font-size:clamp(1.3rem, 1.9vw, 1.62rem); line-height:1.45;}
+  .people-note p{margin:0; font-size:14.5px; line-height:1.85; color:var(--muted); max-width:30em;}
+  @media (max-width:900px){
+    .people-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:36px;}
+  }
+  @media (max-width:600px){
+    .people-grid{gap:26px 16px;}
+    .person-photo::before{left:20%; right:20%; top:18%;}
+    .person-glyph{gap:6px; padding-bottom:14%;}
+    .person-glyph svg{width:12px; height:14px;}
+    .person-glyph b{font-size:1.9rem;}
+    .person-body{padding-top:14px;}
+    .person-role{font-size:11.5px; letter-spacing:.08em;}
+    .person-name{margin-top:5px; font-size:1.08rem;}
+    .person-desc{margin-top:5px; font-size:12.5px; line-height:1.65;}
+    .people-note{padding:24px 20px;}
+    .people-note h3{font-size:1.22rem;}
+    .people-note p{font-size:13.5px;}
+  }
+
   /* ---------- worship ---------- */
   .worship{background:var(--stone); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
   .worship-table{border-top:1px solid var(--navy);}
@@ -583,6 +621,7 @@
         <ul class="nav-drop" id="nav-drop-about">
           <li><a href="#about">교회비전</a></li>
           <li><a href="#history">교회 연혁</a></li>
+          <li><a href="#people">섬기는 분들</a></li>
           <li><a href="#worship">예배안내</a></li>
           <li><a href="#location">오시는 길</a></li>
         </ul>
@@ -610,6 +649,7 @@
       <div class="mm-sub" id="mm-sub-about" hidden>
         <a href="#about">교회비전</a>
         <a href="#history">교회 연혁</a>
+        <a href="#people">섬기는 분들</a>
         <a href="#worship">예배안내</a>
         <a href="#location">오시는 길</a>
       </div>
@@ -877,6 +917,85 @@
   </section>
   <!-- 연혁 수정 끝 -->
 
+  <!-- ================= 섬기는 분들 ================= -->
+  <!-- 섬기는 사람들 수정 시작:
+       · 사진 — assets/people/ 폴더에 사진을 넣고, 각 카드의 <span class="person-glyph">…</span> 대신
+         <img src="assets/people/pastor.jpg" alt="담임목사 사진"> 를 넣으면 사진이 자동으로 채워집니다.
+       · 이름·역할 — 각 카드의 person-role(역할)·person-name(성함)·person-desc(한 줄 소개)만 바꾸면 됩니다.
+       · 카드 추가·삭제 — <li class="person-card"> … </li> 한 덩어리를 복사하거나 지우면 격자에 맞춰 자동으로 배치됩니다. -->
+  <section class="section people" id="people">
+    <div class="container">
+      <div class="sec-head sec-head-row" data-reveal>
+        <div>
+          <span class="kicker">섬기는 분들</span>
+          <h2>함께 세우는<br>섬김의 자리</h2>
+        </div>
+        <p class="meta">말씀과 기도로 성도를 섬기는<br>예일교회의 사람들</p>
+      </div>
+
+      <ul class="people-grid" data-reveal>
+        <li class="person-card">
+          <figure class="person-photo">
+            <span class="person-glyph" aria-hidden="true">
+              <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
+              <b>담</b>
+            </span>
+          </figure>
+          <div class="person-body">
+            <span class="person-role">담임목사</span>
+            <h3 class="person-name"><span class="ph">성함 입력</span></h3>
+            <p class="person-desc">말씀을 전하고 성도를 섬기는 목회의 자리</p>
+          </div>
+        </li>
+        <li class="person-card">
+          <figure class="person-photo">
+            <span class="person-glyph" aria-hidden="true">
+              <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
+              <b>부</b>
+            </span>
+          </figure>
+          <div class="person-body">
+            <span class="person-role">부교역자 · 전도사</span>
+            <h3 class="person-name"><span class="ph">성함 입력</span></h3>
+            <p class="person-desc">다음 세대와 성도 곁을 함께 지키는 자리</p>
+          </div>
+        </li>
+        <li class="person-card">
+          <figure class="person-photo">
+            <span class="person-glyph" aria-hidden="true">
+              <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
+              <b>장</b>
+            </span>
+          </figure>
+          <div class="person-body">
+            <span class="person-role">장로 · 권사</span>
+            <h3 class="person-name"><span class="ph">성함 입력</span></h3>
+            <p class="person-desc">기도와 돌봄으로 공동체를 세우는 자리</p>
+          </div>
+        </li>
+        <li class="person-card">
+          <figure class="person-photo">
+            <span class="person-glyph" aria-hidden="true">
+              <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
+              <b>찬</b>
+            </span>
+          </figure>
+          <div class="person-body">
+            <span class="person-role">찬양 · 교육부</span>
+            <h3 class="person-name"><span class="ph">성함 입력</span></h3>
+            <p class="person-desc">찬양과 말씀으로 예배를 준비하는 자리</p>
+          </div>
+        </li>
+        <li class="people-note">
+          <h3>섬김은 자리가 아니라<br>마음입니다</h3>
+          <p>담임목사와 교역자, 장로·권사·집사, 교사와 성가대, 그리고 예일교회의 모든 성도가 함께 세워 가는 공동체입니다.</p>
+          <a class="text-link" href="#worship">예배 시간 보기 →</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <!-- 섬기는 사람들 수정 끝 -->
+
   <!-- ================= 예배안내 ================= -->
   <section class="section worship" id="worship">
     <div class="container">
@@ -1041,6 +1160,7 @@
             <li><strong>확정 후 한 번만</strong> — 예배 시간, 담임목사 성함, 연락처, 헌금 계좌, 새 주소와 지도 링크.</li>
           </ol>
           <p><strong>교회 연혁</strong> — 지금 연혁의 연도와 문구는 예시입니다. <code>index.html</code>의 <code>&lt;!-- 연혁 수정 시작 --&gt;</code> ~ <code>&lt;!-- 연혁 수정 끝 --&gt;</code> 사이에서 <code>tl-year</code>(연도)·<code>strong</code>(제목)·<code>p</code>(설명)를 실제 연혁으로 바꿔 주세요. 항목이 늘어나면 <code>&lt;li class="tl-row"&gt;</code> 한 줄을 복사해 추가하면 됩니다. (상단 <code>교회소개</code> 하위 메뉴의 <code>교회 연혁</code>이 이곳으로 연결됩니다.)</p>
+          <p><strong>섬기는 분들</strong> — <code>assets/people/</code> 폴더에 사진을 넣고, <code>index.html</code>의 <code>&lt;!-- 섬기는 사람들 수정 시작 --&gt;</code> ~ <code>&lt;!-- 섬기는 사람들 수정 끝 --&gt;</code> 사이 각 카드에서 <code>person-glyph</code> 자리를 <code>&lt;img src="assets/people/파일명.jpg" alt="역할 사진"&gt;</code>로 바꾸고, 역할(<code>person-role</code>)·성함(<code>person-name</code>)·한 줄 소개(<code>person-desc</code>)를 바꿔 주세요. 카드는 <code>&lt;li class="person-card"&gt;</code> 한 덩어리씩 복사하거나 지우면 격자에 맞춰 자동으로 배치됩니다.</p>
           <p><strong>예일 스토리 사진</strong> — <code>assets/</code> 폴더에 사진을 넣고 <code>index.html</code>의 예일 스토리 목록에 한 줄씩 추가합니다. 각 줄의 사진 경로(<code>src</code>)·제목(<code>data-title</code>)·설명(<code>data-desc</code>)·분류(<code>data-cat</code>: <code>season</code> 절기예배 · <code>event</code> 가족행사 · <code>share</code> 교제·나눔)를 바꾸면 필터와 크게 보기가 그대로 따라갑니다.</p>
           <p>주보 이미지(PDF·사진)를 올리려면 <code>assets/bulletin/</code> 폴더에 파일을 넣고 주보 카드에 링크를 걸면 됩니다. 지금 걸린 예배당·예일 스토리 사진은 분위기용 예시 이미지이므로 실제 사진이 생기면 같은 파일명으로 교체해 주세요. 예배 시간·담임목사 성함·연락처·헌금 계좌·새 주소도 확정되는 대로 바꿔 주시면 됩니다.</p>
         </div>

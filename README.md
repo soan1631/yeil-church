@@ -15,10 +15,11 @@
 
 ## 페이지 구성
 
-- 상단 메뉴: **교회소개**(하위 메뉴: 교회비전 `#about` · 교회 연혁 `#history` · 예배안내 `#worship` · 오시는 길 `#location`) · **주보** · **예일 스토리**
+- 상단 메뉴: **교회소개**(하위 메뉴: 교회비전 `#about` · 교회 연혁 `#history` · 섬기는 분들 `#people` · 예배안내 `#worship` · 오시는 길 `#location`) · **주보** · **예일 스토리**
   - PC에서는 `교회소개`에 마우스를 올리거나 클릭하면 하위 메뉴가 펼쳐지고, `Esc`·바깥 클릭으로 닫힙니다.
-  - 모바일(960px 이하)은 `메뉴` 버튼 → `교회소개`를 누르면 하위 메뉴 4개가 펼쳐집니다.
-- 설교말씀(영상) 구역과 섬기는 사람들 사진 구역은 사용하지 않습니다. (담임목사 인사는 사진 없이 글로만 들어갑니다.)
+  - 모바일(960px 이하)은 `메뉴` 버튼 → `교회소개`를 누르면 하위 메뉴 5개가 펼쳐집니다.
+- 설교말씀(영상) 구역은 사용하지 않습니다. (담임목사 인사는 사진 없이 글로만 들어갑니다.)
+- 섬기는 분들(`#people`): 교회 연혁과 예배안내 사이에 담임목사와 섬기는 분들을 세로 4:5 사진 틀과 한 줄 소개로 보여 줍니다. 사진을 넣기 전에는 빈 사진 틀에 이니셜과 고신 마크가 보입니다.
 - 교회 연혁(`#history`): 교회소개 아래 가로 타임라인(모바일에서는 세로 목록)입니다.
 - 예일 스토리: 교회 사진·가족행사·교제 나눔을 모은 사진 탭입니다. 분류 탭(전체 · 절기예배 · 가족행사 · 교제·나눔)과 사진 크게 보기(좌우 이동)가 있습니다.
 
@@ -27,6 +28,13 @@
 1. `index.html`에서 `<!-- 연혁 수정 시작 -->` ~ `<!-- 연혁 수정 끝 -->` 사이를 찾습니다.
 2. 지금 들어 있는 5개 항목(1998 · 2005 · 2016 · 2022 · 2026)은 **예시**입니다. 각 `<li class="tl-row">` 안의 연도(`tl-year`)·제목(`strong`)·설명(`p`)을 실제 연혁으로 바꿉니다.
 3. 항목을 늘리거나 줄이면 타임라인 열 수가 자동으로 맞춰집니다(PC 가로 5열 기준으로 보기 좋으며, 6개 이상이면 6열로 좁아집니다).
+
+## 섬기는 분들 사진·성함 업데이트 (4줄)
+
+1. `assets/people/` 폴더에 사진을 넣습니다. (세로 4:5 비율 권장 — 4:5에 맞춰 위쪽 기준으로 자동으로 잘려 보입니다. 예: `pastor.jpg`)
+2. `index.html`의 `<!-- 섬기는 사람들 수정 시작 -->` ~ `<!-- 섬기는 사람들 수정 끝 -->` 사이에서 해당 카드를 찾습니다.
+3. 카드 안 `<span class="person-glyph">…</span>`을 `<img src="assets/people/pastor.jpg" alt="담임목사 사진">`로 바꾸고, `person-role`(역할)·`person-name`(성함)·`person-desc`(한 줄 소개)를 바꿉니다.
+4. 카드를 늘리거나 줄이려면 `<li class="person-card">…</li>` 한 덩어리를 복사·삭제하면 격자에 맞춰 자동으로 배치됩니다.
 
 ## 주보 업데이트 (5줄)
 
@@ -53,6 +61,7 @@
 - 담임목사 성함(`○○○`), 연락처(`053-000-0000`), 헌금 계좌(`○○은행 000-000-000000`)
 - 새 예배처 주소와 지도 링크(네이버·카카오), JSON-LD `address` / `areaServed`
 - 교회 연혁 실제 연도와 문구(`#history` 타임라인)
+- 섬기는 분들 실제 사진·성함·역할(`#people` 카드, 사진은 `assets/people/`)
 - 자체 도메인(예: `yeilchurch.kr`)을 연결하면 `index.html` 상단의 `canonical` · `og:url` · `og:image`, JSON-LD의 `url`, `robots.txt`와 `sitemap.xml`의 주소를 새 도메인으로 바꿉니다. 지금은 배포 주소 `https://soan1631.github.io/yeil-church/` 로 되어 있습니다.
 
 ## 고신 엠블럼에 관한 메모
@@ -66,4 +75,4 @@
 - `index.html` — 홈페이지 본문 (Google Fonts Hahmlet + jsDelivr Pretendard 불러옴, SEO 메타·JSON-LD 포함)
 - `robots.txt` · `sitemap.xml` — 검색엔진용 (사이트맵: https://soan1631.github.io/yeil-church/sitemap.xml)
 - `.nojekyll` — GitHub Pages가 Jekyll 처리 없이 올린 파일을 그대로 서빙하도록 두는 빈 파일 (지우지 마세요)
-- `assets/` — `hero.jpg`, `gallery-1.jpg`(절기예배), `gallery-2.jpg`(가족행사), `gallery-3.jpg`(교제·나눔), `kosin-emblem.svg`, `kosin-favicon.svg`, `kosin-logo-official-header.gif`, `bulletin/`
+- `assets/` — `hero.jpg`, `gallery-1.jpg`(절기예배), `gallery-2.jpg`(가족행사), `gallery-3.jpg`(교제·나눔), `people/`(섬기는 분들 사진), `kosin-emblem.svg`, `kosin-favicon.svg`, `kosin-logo-official-header.gif`, `bulletin/`
