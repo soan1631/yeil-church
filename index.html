@@ -17,10 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="예일교회 · 말씀 위에 서는 따뜻한 공동체">
 <meta name="twitter:description" content="대한예수교장로회(고신) 예일교회. 예배 시간, 주보, 예일 스토리, 오시는 길 안내.">
-<!-- 배포 주소: https://soan1631.github.io/yeil-church/ — 자체 도메인을 연결하면 아래 세 주소를 새 도메인 절대주소로 바꿔 주세요. -->
-<link rel="canonical" href="https://soan1631.github.io/yeil-church/">
-<meta property="og:url" content="https://soan1631.github.io/yeil-church/">
-<meta property="og:image" content="https://soan1631.github.io/yeil-church/assets/hero.jpg">
+<!-- 배포 주소: https://yeil-church.pages.dev/ — 자체 도메인을 연결하면 아래 세 주소를 새 도메인 절대주소로 바꿔 주세요. -->
+<link rel="canonical" href="https://yeil-church.pages.dev/">
+<meta property="og:url" content="https://yeil-church.pages.dev/">
+<meta property="og:image" content="https://yeil-church.pages.dev/assets/hero.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/kosin-favicon.svg">
 <!-- DEPLOY-FONTS-START -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,7 +345,7 @@
 
   /* ---------- history ---------- */
   .history{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-  .timeline{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); border-top:1px solid var(--navy);}
+  .timeline{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); border-top:1px solid var(--navy);}
   .tl-row{position:relative; min-width:0; padding:30px 24px 8px 0;}
   .tl-row::before{content:""; position:absolute; top:-4px; left:0; width:7px; height:7px; border-radius:50%; background:var(--brass);}
   .tl-row + .tl-row{padding-left:24px; border-left:1px solid var(--line);}
@@ -366,8 +366,10 @@
 
   /* ---------- people ---------- */
   .people{background:var(--ivory);}
-  .people-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(30px, 3.6vw, 52px) clamp(20px, 2.2vw, 32px); align-items:stretch;}
+  .people-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(30px, 3.6vw, 52px) clamp(20px, 2.2vw, 32px); align-items:stretch;}
   .person-card{min-width:0; display:flex; flex-direction:column;}
+  .person-pastor{grid-column:1 / -1; justify-self:center; width:min(100%, 330px);}
+  .person-card:not(.person-pastor) .person-name{margin-top:0;}
   .person-photo{position:relative; margin:0; aspect-ratio:4/5; background:var(--stone); border:1px solid var(--line-strong); overflow:hidden;}
   .person-photo::before{content:""; position:absolute; left:24%; right:24%; top:20%; bottom:0; border:1px solid var(--line-strong); border-bottom:0; border-radius:999px 999px 0 0; pointer-events:none;}
   .person-photo::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(20,33,61,.04); pointer-events:none;}
@@ -381,14 +383,16 @@
   .person-name{margin:8px 0 0; font-size:clamp(1.22rem, 1.55vw, 1.42rem); line-height:1.4; font-weight:600; color:var(--navy);}
   .person-name .ph{font-family:var(--serif); font-weight:500; color:var(--muted-2); opacity:.9;}
   .person-desc{margin:8px 0 0; font-size:14px; line-height:1.75; color:var(--muted);}
-  .people-note{grid-column:span 2; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:12px; padding:clamp(26px, 3vw, 42px); background:var(--stone); border:1px solid var(--line);}
+  .people-note{grid-column:1 / -1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:12px; padding:clamp(26px, 3vw, 42px); background:var(--stone); border:1px solid var(--line);}
   .people-note h3{font-size:clamp(1.3rem, 1.9vw, 1.62rem); line-height:1.45;}
   .people-note p{margin:0; font-size:14.5px; line-height:1.85; color:var(--muted); max-width:30em;}
   @media (max-width:900px){
     .people-grid{grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:36px;}
+    .person-pastor{width:min(100%, 290px);}
   }
   @media (max-width:600px){
     .people-grid{gap:26px 16px;}
+    .person-pastor{width:min(100%, 250px);}
     .person-photo::before{left:20%; right:20%; top:18%;}
     .person-glyph{gap:6px; padding-bottom:14%;}
     .person-glyph svg{width:12px; height:14px;}
@@ -659,7 +663,7 @@
   </nav>
   <p class="mm-foot">
     <strong>대한예수교장로회(고신) 예일교회</strong>
-    주일예배 주일 오전 9:00 · 11:00<br>
+    주일예배 주일 오전 11:00 · 오후 1:30<br>
     경북 칠곡군 지천면 신동로 168 <span class="sample-note">(이전 준비 중)</span>
   </p>
 </div>
@@ -688,8 +692,8 @@
       <div class="quick-grid">
         <div class="quick-item">
           <span class="q-label">주일예배</span>
-          <strong>오전 9:00 · 11:00</strong>
-          <span class="q-sub">1부 · 2부 예배</span>
+          <strong><span>오전 11:00</span><span class="q-dot"> · </span><span>오후 1:30</span></strong>
+          <span class="q-sub">오전예배 · 오후예배</span>
         </div>
         <div class="quick-item">
           <span class="q-label">수요 · 금요예배</span>
@@ -766,7 +770,7 @@
             <ul>
               <li>오늘은 성탄 후 첫 주일입니다. 예배 가운데 주님의 평강이 함께하기를 바랍니다.</li>
               <li>연말 감사 헌금은 오늘 예배 가운데 봉헌합니다.</li>
-              <li>새해 첫 주일 신년예배는 1월 3일 오전 9시 · 11시에 드립니다.</li>
+              <li>새해 첫 주일 신년예배는 1월 3일 오전 11시 · 오후 1시 30분에 드립니다.</li>
             </ul>
           </div>
 
@@ -878,38 +882,24 @@
 
       <ol class="timeline" data-reveal>
         <li class="tl-row">
-          <span class="tl-year">1998</span>
+          <span class="tl-year">2019</span>
           <div class="tl-body">
             <strong>창립</strong>
-            <p>예일교회 창립예배를 드리며 말씀 위에 첫 걸음을 내디디다.</p>
-          </div>
-        </li>
-        <li class="tl-row">
-          <span class="tl-year">2005</span>
-          <div class="tl-body">
-            <strong>자람</strong>
-            <p>성도들이 함께 모여 예배와 교제의 자리를 넓혀 가다.</p>
-          </div>
-        </li>
-        <li class="tl-row">
-          <span class="tl-year">2016</span>
-          <div class="tl-body">
-            <strong>다음 세대</strong>
-            <p>주일학교와 새가족 양육의 자리를 세우다.</p>
-          </div>
-        </li>
-        <li class="tl-row">
-          <span class="tl-year">2022</span>
-          <div class="tl-body">
-            <strong>이전 준비</strong>
-            <p>대구 북구 사수동·금호지구 새 예배처를 기도로 준비하다.</p>
+            <p>2019년 9월 첫 주일, 예일교회 창립예배를 드리며 말씀 위에 첫 걸음을 내디디다.</p>
           </div>
         </li>
         <li class="tl-row">
           <span class="tl-year">2026</span>
           <div class="tl-body">
-            <strong>새로운 자리</strong>
-            <p>새 예배처 이전을 앞두고 있습니다.</p>
+            <strong>창립 7주년</strong>
+            <p>2026년 9월 첫 주일, 창립 7주년을 맞이하다.</p>
+          </div>
+        </li>
+        <li class="tl-row">
+          <span class="tl-year">현재</span>
+          <div class="tl-body">
+            <strong>이전 준비 중</strong>
+            <p>대구 북구 사수동·금호지구 새 예배처로의 이전을 준비하고 있습니다.</p>
           </div>
         </li>
       </ol>
@@ -927,14 +917,14 @@
     <div class="container">
       <div class="sec-head sec-head-row" data-reveal>
         <div>
-          <span class="kicker">섬기는 분들</span>
-          <h2>함께 세우는<br>섬김의 자리</h2>
+          <span class="kicker">예일교회의 사람들</span>
+          <h2>섬기는 분들</h2>
         </div>
         <p class="meta">말씀과 기도로 성도를 섬기는<br>예일교회의 사람들</p>
       </div>
 
       <ul class="people-grid" data-reveal>
-        <li class="person-card">
+        <li class="person-card person-pastor">
           <figure class="person-photo">
             <span class="person-glyph" aria-hidden="true">
               <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
@@ -951,44 +941,53 @@
           <figure class="person-photo">
             <span class="person-glyph" aria-hidden="true">
               <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
-              <b>부</b>
+              <b>섬</b>
             </span>
           </figure>
           <div class="person-body">
-            <span class="person-role">부교역자 · 전도사</span>
             <h3 class="person-name"><span class="ph">성함 입력</span></h3>
-            <p class="person-desc">다음 세대와 성도 곁을 함께 지키는 자리</p>
+            <p class="person-desc">함께 섬기는 자리</p>
           </div>
         </li>
         <li class="person-card">
           <figure class="person-photo">
             <span class="person-glyph" aria-hidden="true">
               <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
-              <b>장</b>
+              <b>섬</b>
             </span>
           </figure>
           <div class="person-body">
-            <span class="person-role">장로 · 권사</span>
             <h3 class="person-name"><span class="ph">성함 입력</span></h3>
-            <p class="person-desc">기도와 돌봄으로 공동체를 세우는 자리</p>
+            <p class="person-desc">함께 섬기는 자리</p>
           </div>
         </li>
         <li class="person-card">
           <figure class="person-photo">
             <span class="person-glyph" aria-hidden="true">
               <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
-              <b>찬</b>
+              <b>섬</b>
             </span>
           </figure>
           <div class="person-body">
-            <span class="person-role">찬양 · 교육부</span>
             <h3 class="person-name"><span class="ph">성함 입력</span></h3>
-            <p class="person-desc">찬양과 말씀으로 예배를 준비하는 자리</p>
+            <p class="person-desc">함께 섬기는 자리</p>
+          </div>
+        </li>
+        <li class="person-card">
+          <figure class="person-photo">
+            <span class="person-glyph" aria-hidden="true">
+              <svg viewBox="0 0 46 52"><use href="#kosin-mark"/></svg>
+              <b>섬</b>
+            </span>
+          </figure>
+          <div class="person-body">
+            <h3 class="person-name"><span class="ph">성함 입력</span></h3>
+            <p class="person-desc">함께 섬기는 자리</p>
           </div>
         </li>
         <li class="people-note">
           <h3>섬김은 자리가 아니라<br>마음입니다</h3>
-          <p>담임목사와 교역자, 장로·권사·집사, 교사와 성가대, 그리고 예일교회의 모든 성도가 함께 세워 가는 공동체입니다.</p>
+          <p>담임목사와 예일교회의 모든 성도가 함께 세워 가는 공동체입니다.</p>
           <a class="text-link" href="#worship">예배 시간 보기 →</a>
         </li>
       </ul>
@@ -1006,10 +1005,16 @@
 
       <div class="worship-table" data-reveal role="list" aria-label="예배 시간표">
         <div class="w-row" role="listitem">
-          <span class="w-name">주일예배</span>
-          <span class="w-time">오전 9:00 · 11:00<small>1부 · 2부</small></span>
+          <span class="w-name">주일 오전예배</span>
+          <span class="w-time">오전 11:00</span>
           <span class="w-place">본당</span>
           <span class="w-desc">공동체의 중심이 되는 한 주의 예배</span>
+        </div>
+        <div class="w-row" role="listitem">
+          <span class="w-name">주일 오후예배</span>
+          <span class="w-time">오후 1:30</span>
+          <span class="w-place">본당</span>
+          <span class="w-desc">오후에 함께 모여 드리는 예배</span>
         </div>
         <div class="w-row" role="listitem">
           <span class="w-name">주일학교</span>
@@ -1157,12 +1162,12 @@
           <ol>
             <li><strong>이번 주 주보</strong> — <code>index.html</code>의 <code>&lt;!-- 주보 수정 시작 --&gt;</code> ~ <code>&lt;!-- 주보 수정 끝 --&gt;</code> 사이에서 날짜·주일명·제목·성경본문·교회 소식을 바꿉니다. '주보 펼쳐 보기' 화면도 이 내용을 그대로 읽어 보여 줍니다.</li>
             <li><strong>지난 주보</strong> — 지난 주일 내용을 목록 맨 위에 한 줄로 옮겨 주세요.</li>
-            <li><strong>확정 후 한 번만</strong> — 예배 시간, 담임목사 성함, 연락처, 헌금 계좌, 새 주소와 지도 링크.</li>
+            <li><strong>확정 후 한 번만</strong> — 담임목사 성함, 연락처, 헌금 계좌, 새 주소와 지도 링크.</li>
           </ol>
-          <p><strong>교회 연혁</strong> — 지금 연혁의 연도와 문구는 예시입니다. <code>index.html</code>의 <code>&lt;!-- 연혁 수정 시작 --&gt;</code> ~ <code>&lt;!-- 연혁 수정 끝 --&gt;</code> 사이에서 <code>tl-year</code>(연도)·<code>strong</code>(제목)·<code>p</code>(설명)를 실제 연혁으로 바꿔 주세요. 항목이 늘어나면 <code>&lt;li class="tl-row"&gt;</code> 한 줄을 복사해 추가하면 됩니다. (상단 <code>교회소개</code> 하위 메뉴의 <code>교회 연혁</code>이 이곳으로 연결됩니다.)</p>
-          <p><strong>섬기는 분들</strong> — <code>assets/people/</code> 폴더에 사진을 넣고, <code>index.html</code>의 <code>&lt;!-- 섬기는 사람들 수정 시작 --&gt;</code> ~ <code>&lt;!-- 섬기는 사람들 수정 끝 --&gt;</code> 사이 각 카드에서 <code>person-glyph</code> 자리를 <code>&lt;img src="assets/people/파일명.jpg" alt="역할 사진"&gt;</code>로 바꾸고, 역할(<code>person-role</code>)·성함(<code>person-name</code>)·한 줄 소개(<code>person-desc</code>)를 바꿔 주세요. 카드는 <code>&lt;li class="person-card"&gt;</code> 한 덩어리씩 복사하거나 지우면 격자에 맞춰 자동으로 배치됩니다.</p>
+          <p><strong>교회 연혁</strong> — 2019년 9월 첫 주 창립, 2026년 9월 첫 주 창립 7주년, 현재(이전 준비 중)가 들어 있습니다. <code>index.html</code>의 <code>&lt;!-- 연혁 수정 시작 --&gt;</code> ~ <code>&lt;!-- 연혁 수정 끝 --&gt;</code> 사이에서 <code>tl-year</code>(연도)·<code>strong</code>(제목)·<code>p</code>(설명)를 실제 연혁으로 바꿔 주세요. 항목이 늘어나면 <code>&lt;li class="tl-row"&gt;</code> 한 줄을 복사해 추가하면 됩니다. (상단 <code>교회소개</code> 하위 메뉴의 <code>교회 연혁</code>이 이곳으로 연결됩니다.)</p>
+          <p><strong>섬기는 분들</strong> — 위쪽 가운데 1칸이 담임목사, 아래 4칸은 함께 섬기는 분들의 사진 틀입니다. <code>assets/people/</code> 폴더에 사진을 넣고, <code>index.html</code>의 <code>&lt;!-- 섬기는 사람들 수정 시작 --&gt;</code> ~ <code>&lt;!-- 섬기는 사람들 수정 끝 --&gt;</code> 사이 각 카드에서 <code>person-glyph</code> 자리를 <code>&lt;img src="assets/people/파일명.jpg" alt="성함 사진"&gt;</code>로 바꾸고, 성함(<code>person-name</code>)·한 줄 소개(<code>person-desc</code>)를 바꿔 주세요. 카드는 <code>&lt;li class="person-card"&gt;</code> 한 덩어리씩 복사하거나 지우면 아래 줄 격자에 맞춰 자동으로 배치됩니다.</p>
           <p><strong>예일 스토리 사진</strong> — <code>assets/</code> 폴더에 사진을 넣고 <code>index.html</code>의 예일 스토리 목록에 한 줄씩 추가합니다. 각 줄의 사진 경로(<code>src</code>)·제목(<code>data-title</code>)·설명(<code>data-desc</code>)·분류(<code>data-cat</code>: <code>season</code> 절기예배 · <code>event</code> 가족행사 · <code>share</code> 교제·나눔)를 바꾸면 필터와 크게 보기가 그대로 따라갑니다.</p>
-          <p>주보 이미지(PDF·사진)를 올리려면 <code>assets/bulletin/</code> 폴더에 파일을 넣고 주보 카드에 링크를 걸면 됩니다. 지금 걸린 예배당·예일 스토리 사진은 분위기용 예시 이미지이므로 실제 사진이 생기면 같은 파일명으로 교체해 주세요. 예배 시간·담임목사 성함·연락처·헌금 계좌·새 주소도 확정되는 대로 바꿔 주시면 됩니다.</p>
+          <p>주보 이미지(PDF·사진)를 올리려면 <code>assets/bulletin/</code> 폴더에 파일을 넣고 주보 카드에 링크를 걸면 됩니다. 지금 걸린 예배당·예일 스토리 사진은 분위기용 예시 이미지이므로 실제 사진이 생기면 같은 파일명으로 교체해 주세요. 담임목사 성함·연락처·헌금 계좌·새 주소도 확정되는 대로 바꿔 주시면 됩니다.</p>
         </div>
       </details>
     </div>
@@ -1185,7 +1190,7 @@
     <div class="footer-grid">
       <div class="f-col">
         <h4>예배</h4>
-        <p>주일예배 주일 09:00 · 11:00<br>수요예배 수 19:30 · 금요기도회 금 20:00<br>새벽기도 월–토 05:30</p>
+        <p>주일 오전예배 11:00 · 주일 오후예배 13:30<br>수요예배 수 19:30 · 금요기도회 금 20:00<br>새벽기도 월–토 05:30</p>
       </div>
       <div class="f-col">
         <h4>오시는 길</h4>
@@ -1239,7 +1244,7 @@
   "@type": "Church",
   "name": "예일교회",
   "alternateName": ["대한예수교장로회 예일교회", "예일교회 (고신)"],
-  "url": "https://soan1631.github.io/yeil-church/",
+  "url": "https://yeil-church.pages.dev/",
   "description": "대한예수교장로회(고신) 예일교회입니다. 예배 시간, 주보, 예일 스토리, 오시는 길을 안내합니다. 대구 북구 사수동·금호지구·칠곡 생활권으로 이전을 준비하고 있습니다.",
   "slogan": "말씀 위에 서는 따뜻한 공동체",
   "denomination": "대한예수교장로회(고신)",
@@ -1259,7 +1264,7 @@
   "telephone": "053-000-0000",
   "sameAs": ["https://www.kosin.org"],
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "12:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "15:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "19:30", "closes": "21:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "20:00", "closes": "21:30"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "05:30", "closes": "06:30"}
