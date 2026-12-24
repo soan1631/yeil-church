@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-view="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,7 +20,7 @@
 <!-- 배포 주소: https://yeil-church.pages.dev/ — 자체 도메인을 연결하면 아래 세 주소를 새 도메인 절대주소로 바꿔 주세요. -->
 <link rel="canonical" href="https://yeil-church.pages.dev/">
 <meta property="og:url" content="https://yeil-church.pages.dev/">
-<meta property="og:image" content="https://yeil-church.pages.dev/assets/hero.jpg">
+<meta property="og:image" content="https://yeil-church.pages.dev/assets/hero.jpg?v=2">
 <link rel="icon" type="image/svg+xml" href="assets/kosin-favicon.svg">
 <!-- DEPLOY-FONTS-START -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +114,10 @@
   .desktop-nav > a::after, .nav-parent::after{content:""; position:absolute; left:16px; right:16px; bottom:7px; height:1px; background:var(--brass); transform:scaleX(0); transform-origin:left; transition:transform .28s ease;}
   .desktop-nav > a:hover::after, .nav-parent:hover::after, .nav-item.open > .nav-parent::after{transform:scaleX(1);}
   .desktop-nav > a:hover, .nav-parent:hover, .nav-item.open > .nav-parent{color:var(--navy);}
+  .desktop-nav > a.is-active, .nav-item.is-active > .nav-parent{color:var(--navy);}
+  .desktop-nav > a.is-active::after, .nav-item.is-active > .nav-parent::after{transform:scaleX(1);}
+  .nav-drop a.is-active{background:var(--stone); color:var(--navy); padding-left:27px;}
+  .nav-drop a.is-active::before{transform:scaleY(1);}
   .nav-item{position:relative; display:flex; align-items:center; height:78px;}
   .nav-parent .chev{width:11px; height:11px; flex:none; margin-top:-2px; color:var(--brass); transition:transform .26s ease;}
   .nav-item.open > .nav-parent .chev{transform:rotate(180deg);}
@@ -186,6 +190,9 @@
   .mobile-menu .mm-sub a:last-child{border-bottom:0;}
   .mobile-menu .mm-sub a::before{content:""; width:5px; height:5px; border-radius:50%; background:var(--brass-soft); margin-right:13px; flex:none;}
   .mobile-menu .mm-sub a:active{background:#F6F2EA;}
+  .mobile-menu nav > a.is-active, .mm-parent.is-active{color:var(--brass-deep);}
+  .mobile-menu .mm-sub a.is-active{font-weight:700; color:var(--navy);}
+  .mobile-menu .mm-sub a.is-active::before{background:var(--brass);}
   .mm-foot{margin-top:32px; font-size:13.5px; line-height:1.9; color:var(--muted);}
   .mm-foot strong{display:block; font-family:var(--serif); color:var(--navy); font-size:1rem; margin-bottom:4px;}
 
@@ -209,7 +216,7 @@
     .hero::after{display:none;}
     .hero-inner{order:1; width:calc(100% - 40px); padding:46px 0 34px;}
     .hero-media{order:2; position:relative; inset:auto; width:100%; aspect-ratio:4/3; max-height:440px;}
-    .hero-media img{object-position:62% 60%;}
+    .hero-media img{object-position:84% 58%;}
     .hero-eyebrow{color:var(--brass); letter-spacing:.14em; margin-bottom:14px;}
     .hero h1{color:var(--navy); text-shadow:none;}
     .hero-lead{color:var(--body); margin-top:18px;}
@@ -220,7 +227,7 @@
 
   /* ---------- quick strip ---------- */
   .quick{background:var(--ivory); border-bottom:1px solid var(--line);}
-  .quick-grid{display:grid; grid-template-columns:repeat(4, 1fr);}
+  .quick-grid{display:grid; grid-template-columns:repeat(3, 1fr);}
   .quick-item{padding:34px 30px 30px; border-left:1px solid var(--line);}
   .quick-item:first-child{border-left:0; padding-left:4px;}
   .quick-item:last-child{padding-right:4px;}
@@ -232,6 +239,7 @@
     .quick-item{padding:22px 18px 20px; border-left:0; border-top:1px solid var(--line);}
     .quick-item:nth-child(even){border-left:1px solid var(--line);}
     .quick-item:nth-child(-n+2){border-top:0;}
+    .quick-item:nth-child(3){grid-column:1 / -1;}
     .quick-item:first-child{padding-left:2px;}
     .quick-item:last-child{padding-right:18px;}
     .quick-item strong{font-size:1.04rem;}
@@ -415,9 +423,6 @@
   .w-time small{display:block; margin-top:2px; font-size:12.5px; font-weight:400; color:var(--muted);}
   .w-place{font-size:14.5px; color:var(--ink);}
   .w-desc{font-size:14px; line-height:1.7; color:var(--muted);}
-  .new-family{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(24px, 4vw, 56px); align-items:center; margin-top:clamp(44px, 5.5vw, 68px); padding:clamp(26px, 4vw, 44px); background:var(--ivory); border:1px solid var(--line);}
-  .new-family h3{margin:0 0 8px; font-size:clamp(1.3rem, 2vw, 1.6rem);}
-  .new-family p{margin:0; font-size:15px; line-height:1.85; color:var(--muted);}
   .text-link{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:600; color:var(--navy); text-decoration:none; border-bottom:1px solid var(--brass); width:fit-content; transition:color .2s, border-color .2s;}
   .text-link:hover{color:var(--brass-deep); border-color:var(--navy);}
   @media (max-width:820px){
@@ -426,7 +431,6 @@
     .w-time{grid-column:2; grid-row:1; text-align:right; font-size:14.5px;}
     .w-place{grid-column:1; grid-row:2; font-size:13px; color:var(--muted);}
     .w-desc{grid-column:2; grid-row:2; text-align:right; font-size:12.5px;}
-    .new-family{grid-template-columns:1fr; gap:18px;}
   }
 
   /* ---------- family gallery ---------- */
@@ -588,6 +592,25 @@
     .sheet-order{columns:1;}
   }
 
+  /* ---------- view / tab switching ---------- */
+  html[data-view="home"] main > [data-view]:not([data-view="home"]),
+  html[data-view="people"] main > [data-view]:not([data-view="people"]),
+  html[data-view="worship"] main > [data-view]:not([data-view="worship"]),
+  html[data-view="location"] main > [data-view]:not([data-view="location"]),
+  html[data-view="bulletin"] main > [data-view]:not([data-view="bulletin"]),
+  html[data-view="story"] main > [data-view]:not([data-view="story"]){display:none !important;}
+  .tab-hidden{display:none !important;}
+  .tab-view{animation:tabIn .34s ease both;}
+  @keyframes tabIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .section.tab-view{padding-top:clamp(42px, 5vw, 76px);}
+  .view-back{display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; margin:0 0 clamp(18px, 2.4vw, 28px); font-size:13px; letter-spacing:.04em; color:var(--muted);}
+  .view-back a{display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:600; color:var(--brass); text-decoration:none; transition:color .2s ease;}
+  .view-back a:hover{color:var(--navy);}
+  .view-back .crumb-sep{color:var(--line-strong);}
+  .view-back .crumb-cur{font-weight:600; color:var(--muted);}
+  .anchor-alias{display:block; height:0; overflow:hidden; scroll-margin-top:84px;}
+  @media (prefers-reduced-motion: reduce){ .tab-view{animation:none;} }
+
   /* ---------- reveal ---------- */
   .reveal{opacity:0; transform:translateY(18px); transition:opacity .85s ease, transform .85s cubic-bezier(.2,.7,.2,1);}
   .reveal.in{opacity:1; transform:none;}
@@ -597,6 +620,16 @@
     *,*::before,*::after{transition-duration:.01ms !important; animation-duration:.01ms !important;}
   }
 </style>
+<script>
+  /* 첫 화면 깜빡임 방지: 해시에 맞는 보기(view)를 그리기 전에 먼저 정합니다. */
+  (function () {
+    try {
+      var k = (location.hash || '').replace(/^#/, '');
+      var tabs = { people: 1, worship: 1, location: 1, bulletin: 1, story: 1 };
+      document.documentElement.setAttribute('data-view', tabs[k] ? k : 'home');
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
@@ -609,7 +642,7 @@
 
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="예일교회 처음으로">
+    <a class="brand" href="#home" aria-label="예일교회 홈으로">
       <svg class="kosin-mark" viewBox="0 0 46 52" aria-hidden="true"><use href="#kosin-mark"/></svg>
       <span class="brand-text">
         <strong>예일교회</strong>
@@ -623,7 +656,7 @@
           <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.3 6 8.1l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <ul class="nav-drop" id="nav-drop-about">
-          <li><a href="#about">교회비전</a></li>
+          <li><a href="#vision">교회비전</a></li>
           <li><a href="#history">교회 연혁</a></li>
           <li><a href="#people">섬기는 분들</a></li>
           <li><a href="#worship">예배안내</a></li>
@@ -645,21 +678,22 @@
     <button class="mm-close" id="menu-close" type="button" aria-label="메뉴 닫기">×</button>
   </div>
   <nav aria-label="모바일 주요 메뉴">
+    <a href="#home">홈 <span>01</span></a>
     <div class="mm-group">
       <button class="mm-parent" type="button" aria-expanded="false" aria-controls="mm-sub-about">
         교회소개
-        <span class="mm-side"><span class="mm-num">01</span><svg class="mm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.3 6 8.1l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="mm-side"><span class="mm-num">02</span><svg class="mm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 4.3 6 8.1l3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </button>
       <div class="mm-sub" id="mm-sub-about" hidden>
-        <a href="#about">교회비전</a>
+        <a href="#vision">교회비전</a>
         <a href="#history">교회 연혁</a>
         <a href="#people">섬기는 분들</a>
         <a href="#worship">예배안내</a>
         <a href="#location">오시는 길</a>
       </div>
     </div>
-    <a href="#bulletin">주보 <span>02</span></a>
-    <a href="#story">예일 스토리 <span>03</span></a>
+    <a href="#bulletin">주보 <span>03</span></a>
+    <a href="#story">예일 스토리 <span>04</span></a>
   </nav>
   <p class="mm-foot">
     <strong>대한예수교장로회(고신) 예일교회</strong>
@@ -671,9 +705,9 @@
 <main>
 
   <!-- ================= HERO ================= -->
-  <section class="hero" aria-label="예일교회 소개">
+  <section class="hero" id="home" aria-label="예일교회 소개" data-view="home">
     <div class="hero-media">
-      <img src="assets/hero.jpg" alt="아침 햇살이 긴 창을 통해 들어오는 예배당 내부" width="1344" height="756" fetchpriority="high">
+      <img src="assets/hero.jpg?v=2" alt="아침 햇살이 부드럽게 비치는 나무 식탁 위 펼쳐진 성경" width="1344" height="756" fetchpriority="high">
     </div>
     <div class="hero-inner">
       <p class="hero-eyebrow">말씀 · 예배 · 공동체</p>
@@ -687,7 +721,7 @@
   </section>
 
   <!-- ================= QUICK STRIP ================= -->
-  <section class="quick" aria-label="핵심 안내">
+  <section class="quick" aria-label="핵심 안내" data-view="home">
     <div class="container">
       <div class="quick-grid">
         <div class="quick-item">
@@ -705,11 +739,6 @@
           <strong>월–토 오전 5:30</strong>
           <span class="q-sub">아침마다 말씀 앞에</span>
         </div>
-        <div class="quick-item">
-          <span class="q-label">새가족 안내</span>
-          <strong>매월 첫 주일</strong>
-          <span class="q-sub">예배 후 환영의 시간</span>
-        </div>
       </div>
     </div>
   </section>
@@ -717,8 +746,13 @@
   <!-- ================= 이번 주 주보 ================= -->
   <!-- 주보 수정 시작: 매주 아래 날짜·주일명·제목·본문·소식만 바꾸면 됩니다.
        (카드의 [data-bf] 값과 지난 주보 목록이 '주보 펼쳐 보기' 화면에 그대로 쓰입니다.) -->
-  <section class="section bulletin" id="bulletin">
+  <section class="section bulletin tab-view" id="bulletin" data-view="bulletin">
     <div class="container">
+      <nav class="view-back" aria-label="돌아가기">
+        <a href="#home">← 홈으로</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">주보</span>
+      </nav>
       <div class="sec-head sec-head-row" data-reveal>
         <div>
           <span class="kicker">주보</span>
@@ -822,8 +856,9 @@
   </section>
   <!-- 주보 수정 끝 -->
 
-  <!-- ================= 교회소개 ================= -->
-  <section class="section about" id="about">
+  <!-- ================= 교회소개 (교회비전) ================= -->
+  <span id="about" class="anchor-alias" aria-hidden="true"></span>
+  <section class="section about" id="vision" data-view="home">
     <div class="container">
       <div class="sec-head" data-reveal>
         <span class="kicker">교회소개</span>
@@ -870,7 +905,7 @@
 
   <!-- ================= 교회 연혁 ================= -->
   <!-- 연혁 수정 시작: 아래 rows의 연도(tl-year)·제목(strong)·설명(p)을 실제 교회 연혁으로 바꾸면 됩니다. -->
-  <section class="section history" id="history">
+  <section class="section history" id="history" data-view="home">
     <div class="container">
       <div class="sec-head sec-head-row" data-reveal>
         <div>
@@ -913,8 +948,13 @@
          <img src="assets/people/pastor.jpg" alt="담임목사 사진"> 를 넣으면 사진이 자동으로 채워집니다.
        · 이름·역할 — 각 카드의 person-role(역할)·person-name(성함)·person-desc(한 줄 소개)만 바꾸면 됩니다.
        · 카드 추가·삭제 — <li class="person-card"> … </li> 한 덩어리를 복사하거나 지우면 격자에 맞춰 자동으로 배치됩니다. -->
-  <section class="section people" id="people">
+  <section class="section people tab-view" id="people" data-view="people">
     <div class="container">
+      <nav class="view-back" aria-label="돌아가기">
+        <a href="#home">← 홈으로</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">섬기는 분들</span>
+      </nav>
       <div class="sec-head sec-head-row" data-reveal>
         <div>
           <span class="kicker">예일교회의 사람들</span>
@@ -996,8 +1036,13 @@
   <!-- 섬기는 사람들 수정 끝 -->
 
   <!-- ================= 예배안내 ================= -->
-  <section class="section worship" id="worship">
+  <section class="section worship tab-view" id="worship" data-view="worship">
     <div class="container">
+      <nav class="view-back" aria-label="돌아가기">
+        <a href="#home">← 홈으로</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">예배안내</span>
+      </nav>
       <div class="sec-head" data-reveal>
         <span class="kicker">예배안내</span>
         <h2>함께 모여 예배하는 시간</h2>
@@ -1040,27 +1085,18 @@
           <span class="w-place">본당</span>
           <span class="w-desc">하루를 말씀과 기도로 시작합니다</span>
         </div>
-        <div class="w-row" role="listitem">
-          <span class="w-name">새가족 환영</span>
-          <span class="w-time">매월 첫 주일<small>예배 후</small></span>
-          <span class="w-place">본당</span>
-          <span class="w-desc">처음 오신 분을 위한 자리</span>
-        </div>
-      </div>
-
-      <div class="new-family" data-reveal>
-        <div>
-          <h3>처음 오셨나요?</h3>
-          <p>옷차림이나 출석 경력은 상관없습니다. 예배 후 담임목사와 편하게 인사 나누실 수 있도록 자리를 준비해 두겠습니다.</p>
-        </div>
-        <a class="text-link" href="#location">오시는 길 보기 →</a>
       </div>
     </div>
   </section>
 
   <!-- ================= 예일 스토리 ================= -->
-  <section class="section family" id="story">
+  <section class="section family tab-view" id="story" data-view="story">
     <div class="container">
+      <nav class="view-back" aria-label="돌아가기">
+        <a href="#home">← 홈으로</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">예일 스토리</span>
+      </nav>
       <div class="sec-head sec-head-row" data-reveal>
         <div>
           <span class="kicker">예일 스토리</span>
@@ -1112,8 +1148,13 @@
   </section>
 
   <!-- ================= 오시는 길 ================= -->
-  <section class="section location" id="location">
+  <section class="section location tab-view" id="location" data-view="location">
     <div class="container">
+      <nav class="view-back" aria-label="돌아가기">
+        <a href="#home">← 홈으로</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb-cur">오시는 길</span>
+      </nav>
       <div class="sec-head" data-reveal>
         <span class="kicker">오시는 길</span>
         <h2>처음 오신 길, 편히 오세요</h2>
@@ -1153,7 +1194,7 @@
   </section>
 
   <!-- ================= 관리자 메모 ================= -->
-  <section class="admin" aria-label="관리자 안내">
+  <section class="admin" aria-label="관리자 안내" data-view="home">
     <div class="container">
       <details class="admin-details">
         <summary>관리자 메모 · 주보와 고정 정보 업데이트 방법</summary>
@@ -1363,6 +1404,73 @@
   mobileMenu.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', function () { setMenu(false); });
   });
+
+  /* ---------- view / tab routing ---------- */
+  var viewEls = Array.prototype.slice.call(document.querySelectorAll('main > [data-view]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.desktop-nav a[href^="#"], .mobile-menu a[href^="#"]'));
+  var TAB_VIEWS = { people: 1, worship: 1, location: 1, bulletin: 1, story: 1 };
+
+  function hashKey() {
+    var h = (location.hash || '').replace(/^#/, '');
+    try { h = decodeURIComponent(h); } catch (err) {}
+    return h;
+  }
+  function jumpTo(y) {
+    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+    catch (err) { window.scrollTo(0, y); }
+  }
+  function setNavActive(key) {
+    var norm = key === 'about' ? 'vision' : key;
+    navLinks.forEach(function (a) {
+      a.classList.toggle('is-active', norm !== '' && a.getAttribute('href') === '#' + norm);
+    });
+    navItems.forEach(function (item) {
+      item.classList.toggle('is-active', !!item.querySelector('.nav-drop a.is-active'));
+    });
+    mmGroups.forEach(function (g) {
+      g.classList.toggle('is-active', !!g.querySelector('.mm-sub a.is-active'));
+    });
+  }
+  function applyRoute(key) {
+    if (typeof key !== 'string') key = hashKey();
+    var view = TAB_VIEWS[key] ? key : 'home';
+    viewEls.forEach(function (el) {
+      el.classList.toggle('tab-hidden', el.getAttribute('data-view') !== view);
+    });
+    document.documentElement.setAttribute('data-view', view);
+    setNavActive(key);
+    var target = null;
+    if (view === 'home') {
+      if (key === 'vision' || key === 'about') target = document.getElementById('vision');
+      else if (key === 'history') target = document.getElementById('history');
+    }
+    if (target) {
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 84;
+      jumpTo(Math.max(0, top));
+    } else {
+      jumpTo(0);
+    }
+  }
+  function navigate(key) {
+    var h = '#' + key;
+    if (location.hash !== h) {
+      try { history.pushState(null, '', h); }
+      catch (err) { location.hash = h; return; }
+    }
+    applyRoute(key);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) !== '#' || href.length < 2) return;
+    e.preventDefault();
+    navigate(href.slice(1));
+  });
+  window.addEventListener('hashchange', function () { applyRoute(hashKey()); });
+  window.addEventListener('popstate', function () { applyRoute(hashKey()); });
+  applyRoute(hashKey());
 
   /* ---------- bulletin modal ---------- */
   var modal = document.getElementById('bulletin-modal');
