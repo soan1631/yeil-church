@@ -292,12 +292,17 @@
   }
   .privacy-note strong{font-weight:600; color:var(--brass-deep); margin-right:4px;}
   .bul-actions{display:flex; flex-wrap:wrap; align-items:center; gap:16px 20px; margin-top:28px;}
+  .pm-service{margin-top:24px; padding:16px 20px; background:var(--stone); border:1px solid var(--line);}
+  .pm-service h4{margin:0 0 4px; font-family:var(--serif); font-size:1.02rem; font-weight:600; letter-spacing:-0.01em; color:var(--navy);}
+  .pm-service h4 span{margin-left:8px; font-family:var(--sans); font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--brass);}
+  .pm-service p{margin:0; font-size:14px; line-height:1.7; color:var(--body);}
 
   /* archive */
   .archive{margin-top:clamp(56px, 6.5vw, 88px);}
   .archive-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding-bottom:14px; border-bottom:1px solid var(--navy);}
   .archive-head h3{margin:0; font-size:1.32rem;}
   .archive-note{font-size:12.5px; color:var(--muted-2);}
+  .archive-empty{margin:0; padding:24px 4px; border-bottom:1px solid var(--line); font-size:14.5px; line-height:1.75; color:var(--muted);}
   .archive-list{list-style:none; margin:0; padding:0;}
   .archive-row{
     width:100%; display:grid; grid-template-columns:84px 1fr auto; align-items:center; gap:18px;
@@ -328,6 +333,26 @@
   .about-grid{display:grid; grid-template-columns:minmax(0, 1.02fr) minmax(0, .98fr); gap:clamp(36px, 6vw, 92px); align-items:start;}
   .about-lead p{margin:0; font-size:clamp(16px, 1.3vw, 17.5px); line-height:1.92; color:var(--body);}
   .about-lead p + p{margin-top:18px;}
+  .motto{
+    display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:clamp(24px, 4vw, 56px); align-items:center;
+    margin-bottom:clamp(44px, 5.5vw, 72px); padding:clamp(26px, 3.4vw, 44px) clamp(22px, 3.6vw, 50px);
+    background:var(--navy); color:#fff;
+  }
+  .motto .kicker{color:var(--brass-soft); margin-bottom:12px;}
+  .motto-word{margin:0; font-family:var(--serif); font-size:clamp(1.6rem, 3.1vw, 2.5rem); font-weight:600; line-height:1.35; letter-spacing:-0.02em; color:#fff; text-wrap:balance;}
+  .motto-ref{margin:10px 0 0; font-size:14px; letter-spacing:.02em; color:rgba(255,255,255,.72);}
+  .motto-points{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px 12px;}
+  .motto-points li{display:inline-flex; align-items:center; gap:9px; padding:8px 16px 8px 10px; border:1px solid rgba(255,255,255,.24); border-radius:999px; font-size:14.5px; font-weight:600; color:#fff; white-space:nowrap;}
+  .motto-points span{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--brass); color:#fff; font-size:12px; font-weight:700; line-height:1;}
+  .creed{margin-bottom:28px; padding-bottom:26px; border-bottom:1px solid var(--line-strong);}
+  .creed h3{margin:0 0 14px; font-size:clamp(1.2rem, 1.6vw, 1.4rem);}
+  .creed ul{list-style:none; margin:0; padding:0; display:grid; gap:9px;}
+  .creed li{position:relative; padding-left:16px; font-size:clamp(15px, 1.2vw, 16.5px); line-height:1.8; color:var(--body);}
+  .creed li::before{content:""; position:absolute; left:1px; top:11px; width:5px; height:5px; background:var(--brass); transform:rotate(45deg);}
+  @media (max-width:760px){
+    .motto{grid-template-columns:1fr; gap:20px;}
+    .motto-points li{font-size:13.5px; padding:6px 13px 6px 8px;}
+  }
   .values{list-style:none; margin:0; padding:0; border-top:1px solid var(--navy);}
   .values li{display:grid; grid-template-columns:148px 1fr; gap:22px; padding:23px 0; border-bottom:1px solid var(--line-strong);}
   .values h3{margin:2px 0 0; font-size:1.2rem;}
@@ -759,7 +784,7 @@
           <span class="kicker">주보</span>
           <h2>이번 주 주보</h2>
         </div>
-        <p class="meta">2026년 12월 27일 주일<br>성탄 후 첫 주일</p>
+        <p class="meta">2026년 12월 27일 주일<br>제7권 379호 · 송년주일</p>
       </div>
 
       <div class="bulletin-grid">
@@ -771,45 +796,59 @@
             </span>
             <span class="cover-date-wrap">
               <span class="cover-date">12.27</span>
-              <span class="cover-week">성탄 후 첫 주일</span>
+              <span class="cover-week">제7권 379호 · 송년주일</span>
               <span class="cover-rule" aria-hidden="true"></span>
-              <span class="cover-title">임마누엘,<br>우리와 함께 계시는 하나님</span>
-              <span class="cover-scripture">마태복음 2:13–23</span>
+              <span class="cover-title">한해의 문을<br>닫으며</span>
+              <span class="cover-scripture">요한계시록 22:20–21</span>
               <span class="cover-cue">펼쳐 보기</span>
             </span>
           </span>
         </button>
 
         <div class="bulletin-body">
-          <p class="bul-meta"><span data-bf="date">2026년 12월 27일</span> · <span data-bf="week">성탄 후 첫 주일</span></p>
-          <h3 data-bf="title">임마누엘, 우리와 함께 계시는 하나님</h3>
-          <p class="bul-scripture"><span data-bf="scripture">마태복음 2:13–23</span> · 설교 <span data-bf="preacher">담임목사 이응팔</span></p>
+          <p class="bul-meta"><span data-bf="date">2026년 12월 27일</span> · <span data-bf="week">제7권 379호 · 송년주일</span></p>
+          <h3 data-bf="title">한해의 문을 닫으며</h3>
+          <p class="bul-scripture"><span data-bf="scripture">요한계시록 22:20–21</span> · 오전예배 11:00 · 설교 <span data-bf="preacher">담임목사 이응팔</span></p>
 
           <div class="order-wrap">
-            <h4>주일예배 순서</h4>
+            <h4>주일 오전예배 순서</h4>
             <ol class="order-list">
-              <li><em>묵도</em><span>참회의 기도</span></li>
-              <li><em>찬송</em><span>30장</span></li>
+              <li><em>경배와 찬양</em><span>찬양팀</span></li>
+              <li><em>기원</em><span>인도자</span></li>
+              <li><em>찬송</em><span>1장</span></li>
+              <li><em>교독문</em><span>52문</span></li>
               <li><em>신앙고백</em><span>사도신경</span></li>
-              <li><em>대표기도</em><span>다 같이</span></li>
-              <li><em>성경봉독</em><span>마태복음 2:13–23</span></li>
-              <li><em>설교</em><span>임마누엘, 우리와 함께 계시는 하나님</span></li>
-              <li><em>봉헌</em><span>찬송 1장</span></li>
-              <li><em>주기도문</em><span>다 같이</span></li>
-              <li><em>축도</em><span>담임목사</span></li>
+              <li><em>찬송</em><span>301장</span></li>
+              <li><em>대표기도</em><span></span></li>
+              <li><em>성경봉독</em><span>요한계시록 22:20–21</span></li>
+              <li><em>특송</em><span>시온찬양 · 주를 사랑하는가</span></li>
+              <li><em>설교</em><span>한해의 문을 닫으며</span></li>
+              <li><em>헌금</em><span>찬송 384장</span></li>
+              <li><em>직분자 임명</em><span>인도자</span></li>
+              <li><em>교회 소식</em><span>인도자</span></li>
+              <li><em>찬송</em><span>54장</span></li>
+              <li><em>축도</em><span>담임목사 이응팔</span></li>
             </ol>
+          </div>
+
+          <div class="pm-service">
+            <h4>주일 오후예배 <span>13:30</span></h4>
+            <p>데살로니가전서 3:8–10 · ‘성도가 사는 재미’ · 설교 담임목사 이응팔 · 찬송 88장</p>
           </div>
 
           <div class="notices">
             <h4>교회 소식</h4>
             <ul>
-              <li>오늘은 성탄 후 첫 주일입니다. 예배 가운데 주님의 평강이 함께하기를 바랍니다.</li>
-              <li>연말 감사 헌금은 오늘 예배 가운데 봉헌합니다.</li>
-              <li>새해 첫 주일 신년예배는 1월 3일 오전 11시 · 오후 1시 30분에 드립니다.</li>
+              <li>오늘은 송년주일입니다. 다음 주일은 신년감사주일로 지킵니다.</li>
+              <li>2027년도 직분자 임명 및 2026년도 연말 시상식이 있습니다.</li>
+              <li>오늘 오후 활동은 ‘전도’입니다. 다음 주는 ‘말씀’입니다.</li>
+              <li>12월 30일(수) 오후 7:30에 ‘송년의 밤’이 있습니다.</li>
+              <li>성경암송 · “네 선조가 세운 옛 지계석을 옮기지 말지니라” (잠언 22:28)</li>
+              <li>2027년도 표어 · “행복한 성도가 되자” (살전 5:16–18) — 1) 항상 2) 쉬지 말고 3) 범사에</li>
             </ul>
           </div>
 
-          <p class="privacy-note"><strong>개인정보 안내</strong> · 개인 건강·병명 기도제목은 온라인 주보에서 제외해 주세요.</p>
+          <p class="privacy-note"><strong>개인정보 안내</strong> · 헌금자 명단과 개인 건강·병명 기도제목은 온라인 주보에 싣지 않습니다.</p>
 
           <div class="bul-actions">
             <button class="btn btn-primary" id="open-current" type="button">주보 펼쳐 보기</button>
@@ -820,38 +859,9 @@
       <div class="archive" aria-label="지난 주보">
         <div class="archive-head">
           <h3>지난 주보</h3>
-          <span class="archive-note">최근 주보 모아 보기</span>
+          <span class="archive-note">지난 주일 주보 모아 보기</span>
         </div>
-        <ul class="archive-list">
-          <li>
-            <button class="archive-row" type="button" data-date="2026. 12. 25." data-week="성탄절" data-title="우리를 위해 오신 왕" data-scripture="누가복음 2:8–20">
-              <span class="archive-date">12.25</span>
-              <span class="archive-main"><em>성탄절</em><strong>우리를 위해 오신 왕</strong></span>
-              <span class="archive-arrow">보기</span>
-            </button>
-          </li>
-          <li>
-            <button class="archive-row" type="button" data-date="2026. 12. 20." data-week="대강절 넷째 주일" data-title="요셉, 의로운 사람" data-scripture="마태복음 1:18–25">
-              <span class="archive-date">12.20</span>
-              <span class="archive-main"><em>대강절 넷째 주일</em><strong>요셉, 의로운 사람</strong></span>
-              <span class="archive-arrow">보기</span>
-            </button>
-          </li>
-          <li>
-            <button class="archive-row" type="button" data-date="2026. 12. 13." data-week="대강절 셋째 주일" data-title="기다림의 노래" data-scripture="이사야 35:1–10">
-              <span class="archive-date">12.13</span>
-              <span class="archive-main"><em>대강절 셋째 주일</em><strong>기다림의 노래</strong></span>
-              <span class="archive-arrow">보기</span>
-            </button>
-          </li>
-          <li>
-            <button class="archive-row" type="button" data-date="2026. 12. 06." data-week="대강절 둘째 주일" data-title="평화의 길을 준비하며" data-scripture="이사야 11:1–10">
-              <span class="archive-date">12.06</span>
-              <span class="archive-main"><em>대강절 둘째 주일</em><strong>평화의 길을 준비하며</strong></span>
-              <span class="archive-arrow">보기</span>
-            </button>
-          </li>
-        </ul>
+        <p class="archive-empty">지난 주보는 지난 주일 주보 파일을 받는 대로 이곳에 차례대로 올려 드립니다.</p>
       </div>
     </div>
   </section>
@@ -866,8 +876,30 @@
         <h2>복음이 삶의 중심이 되는<br>예배 공동체</h2>
       </div>
 
+      <div class="motto" data-reveal>
+        <div>
+          <span class="kicker">2027년 표어</span>
+          <p class="motto-word">“행복한 성도가 되자”</p>
+          <p class="motto-ref">데살로니가전서 5:16–18</p>
+        </div>
+        <ol class="motto-points" aria-label="2027년 표어 실천 목표">
+          <li><span aria-hidden="true">1</span>항상</li>
+          <li><span aria-hidden="true">2</span>쉬지 말고</li>
+          <li><span aria-hidden="true">3</span>범사에</li>
+        </ol>
+      </div>
+
       <div class="about-grid">
         <div class="about-lead" data-reveal>
+          <div class="creed">
+            <h3>우리 예일 교회는?</h3>
+            <ul>
+              <li>성부, 성자, 성령, 삼위하나님을 고백하고, 믿는 믿음의 공동체입니다.</li>
+              <li>죄 사함과 부활의 영원한 생명을 믿고 소망하는 소망의 공동체입니다.</li>
+              <li>거룩한 공교회로서 교우들이 서로 사랑으로 교제하는 사랑의 공동체입니다.</li>
+              <li>믿음, 소망, 사랑을 이웃과 함께 나누는 섬김의 공동체입니다.</li>
+            </ul>
+          </div>
           <p>예일교회는 대한예수교장로회(고신) 교단에 속한 교회입니다. 말씀 앞에 바르게 서는 일과 함께 모여 드리는 예배를 신앙의 중심에 둡니다.</p>
           <p>고신 교회의 오랜 신앙 전통을 이어받아, 성경을 하나님의 말씀으로 고백하고, 예배의 회복과 이웃 사랑을 삶으로 증언하는 공동체가 되고자 합니다. 지금은 대구 북구 한강로8길 19(금호동) 4층 새 예배처에서, 사수동·금호동과 금호지구를 잇는 생활권의 이웃과 함께 예배하고 있습니다.</p>
         </div>
@@ -986,8 +1018,8 @@
             </span>
           </figure>
           <div class="person-body">
-            <h3 class="person-name"><span class="ph">성함 입력</span></h3>
-            <p class="person-desc">함께 섬기는 자리</p>
+            <h3 class="person-name">박영선 사모</h3>
+            <p class="person-desc">안내 위원</p>
           </div>
         </li>
         <li class="person-card">
@@ -1066,19 +1098,19 @@
           <span class="w-name">수요예배</span>
           <span class="w-time">수요일 19:30</span>
           <span class="w-place">본당</span>
-          <span class="w-desc">한 주간의 중심을 다시 세우며</span>
+          <span class="w-desc">요한일서 강해</span>
         </div>
         <div class="w-row" role="listitem">
           <span class="w-name">금요기도회</span>
           <span class="w-time">금요일 20:00</span>
           <span class="w-place">본당</span>
-          <span class="w-desc">함께 기도하며 마무리하는 한 주</span>
+          <span class="w-desc">사도행전 강해</span>
         </div>
         <div class="w-row" role="listitem">
           <span class="w-name">새벽기도회</span>
           <span class="w-time">월–금 오전 5:30</span>
           <span class="w-place">본당</span>
-          <span class="w-desc">하루를 말씀과 기도로 시작합니다</span>
+          <span class="w-desc">주제별 강해</span>
         </div>
       </div>
     </div>
@@ -1183,6 +1215,10 @@
             <dt>연락처</dt>
             <dd><a href="tel:01035353744">010-3535-3744</a></dd>
           </div>
+          <div>
+            <dt>이메일</dt>
+            <dd><a href="mailto:2003lup@naver.com">2003lup@naver.com</a></dd>
+          </div>
         </dl>
       </div>
     </div>
@@ -1196,14 +1232,15 @@
         <div class="admin-body">
           <p>매주 바뀌는 것은 <strong>이번 주 주보</strong>뿐입니다. 아래 세 가지만 기억해 두세요.</p>
           <ol>
-            <li><strong>이번 주 주보</strong> — <code>index.html</code>의 <code>&lt;!-- 주보 수정 시작 --&gt;</code> ~ <code>&lt;!-- 주보 수정 끝 --&gt;</code> 사이에서 날짜·주일명·제목·성경본문·교회 소식을 바꿉니다. '주보 펼쳐 보기' 화면도 이 내용을 그대로 읽어 보여 줍니다.</li>
-            <li><strong>지난 주보</strong> — 지난 주일 내용을 목록 맨 위에 한 줄로 옮겨 주세요.</li>
+            <li><strong>이번 주 주보</strong> — <code>index.html</code>의 <code>&lt;!-- 주보 수정 시작 --&gt;</code> ~ <code>&lt;!-- 주보 수정 끝 --&gt;</code> 사이에서 날짜·주일명(호수·절기)·오전 설교 제목·성경본문·오전예배 순서(<code>order-list</code>)·오후예배 한 줄(<code>pm-service</code>)·교회 소식을 바꿉니다. '주보 펼쳐 보기' 화면도 이 내용을 그대로 읽어 보여 줍니다. 헌금자 명단, 건강·병명 관련 기도제목, 성도 실명과 기업 상호는 싣지 않습니다.</li>
+            <li><strong>지난 주보</strong> — 지금은 비어 있습니다. 지난 주일 주보가 생기면 <code>archive-empty</code> 안내문 대신 <code>archive-list</code>에 <code>&lt;li&gt;…class="archive-row"…&lt;/li&gt;</code> 한 줄을 넣고 <code>data-date</code>·<code>data-week</code>·<code>data-title</code>·<code>data-scripture</code>를 채웁니다.</li>
             <li><strong>주소·지도 링크</strong> — 새 예배처 주소(대구 북구 한강로8길 19 4층)와 지도 링크를 반영했습니다. 주소가 바뀌면 오시는 길·모바일 메뉴·푸터·주보 펼쳐 보기·JSON-LD의 주소와 지도 링크를 함께 바꿉니다.</li>
           </ol>
           <p><strong>교회 연혁</strong> — 2019년 9월 첫 주 창립, 2026년 9월 첫 주 창립 7주년, 현재(새 예배처로 이전)가 들어 있습니다. <code>index.html</code>의 <code>&lt;!-- 연혁 수정 시작 --&gt;</code> ~ <code>&lt;!-- 연혁 수정 끝 --&gt;</code> 사이에서 <code>tl-year</code>(연도)·<code>strong</code>(제목)·<code>p</code>(설명)를 실제 연혁으로 바꿔 주세요. 항목이 늘어나면 <code>&lt;li class="tl-row"&gt;</code> 한 줄을 복사해 추가하면 됩니다. (상단 <code>교회소개</code> 하위 메뉴의 <code>교회 연혁</code>이 이곳으로 연결됩니다.)</p>
-          <p><strong>섬기는 분들</strong> — 위쪽 가운데 1칸이 담임목사, 아래 4칸은 함께 섬기는 분들의 사진 틀입니다. <code>assets/people/</code> 폴더에 사진을 넣고, <code>index.html</code>의 <code>&lt;!-- 섬기는 사람들 수정 시작 --&gt;</code> ~ <code>&lt;!-- 섬기는 사람들 수정 끝 --&gt;</code> 사이 각 카드에서 <code>person-glyph</code> 자리를 <code>&lt;img src="assets/people/파일명.jpg" alt="성함 사진"&gt;</code>로 바꾸고, 성함(<code>person-name</code>)·한 줄 소개(<code>person-desc</code>)를 바꿔 주세요. 카드는 <code>&lt;li class="person-card"&gt;</code> 한 덩어리씩 복사하거나 지우면 아래 줄 격자에 맞춰 자동으로 배치됩니다.</p>
+          <p><strong>표어·교회 소개</strong> — 교회비전(<code>#vision</code>) 맨 위의 <code>motto</code> 패널은 연도가 바뀌면 연도 표시(<code>kicker</code>)·표어 문구(<code>motto-word</code>)·성경 참조(<code>motto-ref</code>)·세 가지 실천(<code>motto-points</code>)을 새해 표어로 바꿉니다. 그 아래 <code>creed</code>(“우리 예일 교회는?”)는 주보의 네 줄 소개를 그대로 옮긴 것입니다.</p>
+          <p><strong>섬기는 분들</strong> — 위쪽 가운데 1칸이 담임목사, 아래 4칸은 함께 섬기는 분들의 사진 틀입니다. 지금은 안내 위원 <strong>박영선 사모</strong>님이 첫 칸에 들어 있고 나머지 세 칸은 비어 있습니다(성함·직분·사진은 본인 동의를 받은 분만 넣습니다). <code>assets/people/</code> 폴더에 사진을 넣고, <code>index.html</code>의 <code>&lt;!-- 섬기는 사람들 수정 시작 --&gt;</code> ~ <code>&lt;!-- 섬기는 사람들 수정 끝 --&gt;</code> 사이 각 카드에서 <code>person-glyph</code> 자리를 <code>&lt;img src="assets/people/파일명.jpg" alt="성함 사진"&gt;</code>로 바꾸고, 성함(<code>person-name</code>)·한 줄 소개(<code>person-desc</code>)를 바꿔 주세요. 카드는 <code>&lt;li class="person-card"&gt;</code> 한 덩어리씩 복사하거나 지우면 아래 줄 격자에 맞춰 자동으로 배치됩니다.</p>
           <p><strong>예일 스토리 사진</strong> — <code>assets/</code> 폴더에 사진을 넣고 <code>index.html</code>의 예일 스토리 목록에 한 줄씩 추가합니다. 각 줄의 사진 경로(<code>src</code>)·제목(<code>data-title</code>)·설명(<code>data-desc</code>)·분류(<code>data-cat</code>: <code>season</code> 절기예배 · <code>event</code> 가족행사 · <code>share</code> 교제·나눔)를 바꾸면 필터와 크게 보기가 그대로 따라갑니다.</p>
-          <p>주보 이미지(PDF·사진)를 올리려면 <code>assets/bulletin/</code> 폴더에 파일을 넣고 주보 카드에 링크를 걸면 됩니다. 지금 걸린 예배당·예일 스토리 사진은 분위기용 예시 이미지이므로 실제 사진이 생기면 같은 파일명으로 교체해 주세요. 연락처·온라인헌금 계좌와 새 주소(대구 북구 한강로8길 19 4층)가 반영되어 있습니다.</p>
+          <p>주보 이미지(PDF·사진)를 올리려면 <code>assets/bulletin/</code> 폴더에 파일을 넣고 주보 카드에 링크를 걸면 됩니다. 지금 걸린 예배당·예일 스토리 사진은 분위기용 예시 이미지이므로 실제 사진이 생기면 같은 파일명으로 교체해 주세요. 예배 시간(새벽기도 월–금 오전 5:30 · 오후예배 오후 1:30), 연락처 010-3535-3744, 이메일 2003lup@naver.com, 온라인헌금 계좌 농협 351-1202-8994-73(예금주: 예일교회), 새 주소(대구 북구 한강로8길 19 4층)가 반영되어 있습니다.</p>
         </div>
       </details>
     </div>
@@ -1234,7 +1271,7 @@
       </div>
       <div class="f-col">
         <h4>교회 안내</h4>
-        <p>담임목사 이응팔<br><a href="tel:01035353744">010-3535-3744</a><br>온라인헌금 · 농협 351-1202-8994-73</p>
+        <p>담임목사 이응팔<br><a href="tel:01035353744">010-3535-3744</a><br><a href="mailto:2003lup@naver.com">2003lup@naver.com</a><br>온라인헌금 · 농협 351-1202-8994-73 (예금주: 예일교회)</p>
         <p><a href="https://www.kosin.org" target="_blank" rel="noopener noreferrer">대한예수교장로회 고신총회 ↗</a></p>
       </div>
     </div>
@@ -1296,6 +1333,7 @@
     {"@type": "Place", "name": "대구광역시 북구"}
   ],
   "telephone": "+82-10-3535-3744",
+  "email": "2003lup@naver.com",
   "sameAs": ["https://www.kosin.org"],
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "15:00"},
@@ -1476,23 +1514,6 @@
     });
   }
 
-  function orderHtml(b) {
-    var items = [
-      ['묵도', '참회의 기도'],
-      ['찬송', '30장'],
-      ['신앙고백', '사도신경'],
-      ['대표기도', '다 같이'],
-      ['성경봉독', b.scripture || '본문 참조'],
-      ['설교', b.title ? '「' + b.title + '」' : ''],
-      ['봉헌', '찬송 1장'],
-      ['주기도문', '다 같이'],
-      ['축도', b.preacher || '담임목사']
-    ];
-    return items.map(function (it) {
-      return '<li><em>' + esc(it[0]) + '</em><span>' + esc(it[1]) + '</span></li>';
-    }).join('');
-  }
-
   function openSheet(b) {
     lastFocus = document.activeElement;
     var noticesHtml = '';
@@ -1500,18 +1521,25 @@
       noticesHtml = '<div class="sheet-sec"><h4>교회 소식</h4><ul class="sheet-notices">' +
         b.notices.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></div>';
     }
+    var orderSection = b.orderHtml
+      ? '<div class="sheet-sec"><h4>' + esc(b.orderTitle || '예배 순서') + '</h4><ol class="sheet-order">' + b.orderHtml + '</ol></div>'
+      : '';
+    var privNote = document.querySelector('.bulletin-body .privacy-note');
+    var privHtml = privNote ? privNote.outerHTML : '';
+    var headScrip = esc(b.scripture) + (b.time ? ' · ' + esc(b.time) : '') + ' · 설교 ' + esc(b.preacher);
     sheet.innerHTML =
       '<div class="bul-sheet-head">' +
         '<svg class="sheet-mark" viewBox="0 0 46 52" aria-hidden="true"><use href="#kosin-mark"/></svg>' +
         '<p class="sheet-church">예일교회 주보</p>' +
         '<p class="sheet-date">' + esc(b.date) + ' · ' + esc(b.week) + '</p>' +
         '<h2 class="sheet-title" id="sheet-title">' + esc(b.title) + '</h2>' +
-        '<p class="sheet-scrip">' + esc(b.scripture) + ' · 설교 ' + esc(b.preacher) + '</p>' +
+        '<p class="sheet-scrip">' + headScrip + '</p>' +
       '</div>' +
       '<div class="sheet-rule"></div>' +
-      '<div class="sheet-sec"><h4>주일예배 순서</h4><ol class="sheet-order">' + orderHtml(b) + '</ol></div>' +
+      orderSection +
+      (b.pmHtml || '') +
       noticesHtml +
-      '<p class="privacy-note"><strong>개인정보 안내</strong> · 개인 건강·병명 기도제목은 온라인 주보에서 제외해 주세요.</p>' +
+      privHtml +
       '<div class="sheet-foot"><span>대한예수교장로회(고신) 예일교회</span><span>대구 북구 한강로8길 19 4층</span></div>';
     modal.hidden = false;
     document.documentElement.classList.add('modal-open');
@@ -1632,13 +1660,24 @@
     var el = body.querySelector('[data-bf="' + key + '"]');
     return el ? el.textContent.trim() : '';
   }
+  function orderDomHtml() {
+    return Array.prototype.map.call(body.querySelectorAll('.order-list li'), function (li) {
+      var em = li.querySelector('em'), sp = li.querySelector('span');
+      return '<li><em>' + esc(em ? em.textContent.trim() : '') + '</em><span>' + esc(sp ? sp.textContent.trim() : '') + '</span></li>';
+    }).join('');
+  }
   function currentBulletin() {
+    var pm = body.querySelector('.pm-service');
     return {
       date: bf('date'),
       week: bf('week'),
       title: bf('title'),
       scripture: bf('scripture'),
       preacher: bf('preacher'),
+      time: '오전예배 11:00',
+      orderTitle: '주일 오전예배 순서',
+      orderHtml: orderDomHtml(),
+      pmHtml: pm ? pm.outerHTML : '',
       notices: Array.prototype.map.call(body.querySelectorAll('.notices li'), function (li) { return li.textContent.trim(); })
     };
   }
