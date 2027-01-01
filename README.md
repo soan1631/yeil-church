@@ -63,6 +63,7 @@
 - 예배 시간(빠른 안내 3칸 · 예배안내 표 · 주보 순서 · 푸터 · JSON-LD의 `openingHoursSpecification`) — 주일 오전예배 11:00 · 주일 오후예배 13:30 · 수요예배 수 19:30 · 금요기도회 금 20:00 · 새벽기도 월–금 오전 5:30 반영. 주중 설교 시리즈는 예배안내 설명 칸에 반영(수요예배 `요한일서 강해` · 금요기도회 `사도행전 강해` · 새벽기도회 `주제별 강해`)
 - 담임목사 성함 `이응팔`, 연락처 `010-3535-3744`(`tel:01035353744` 링크 포함), 이메일 `2003lup@naver.com`(오시는 길·푸터 `mailto:` 링크, JSON-LD `email`), 온라인헌금 계좌 `농협 351-1202-8994-73 (예금주: 예일교회)` 반영됨 (오시는 길 연락처 · 푸터 · JSON-LD `telephone`)
 - 새 예배처 주소 `대구 북구 한강로8길 19 4층`과 지도 링크(네이버·카카오), JSON-LD `address`·`areaServed` 반영됨 (모바일 메뉴 · 오시는 길 · 푸터 · 주보 펼쳐 보기 하단 · JSON-LD)
+- 오시는 길 지도 이미지 `assets/map-yeil.png`(네이버 지도 캡처 1200×800, 클릭하면 네이버 지도 새 창), 가까운 버스정류장(베네딕도수녀원건너·베네딕도수녀원·금호천년나무1단지동편건너)과 `금호동 811 임시공영주차장`(42면, 도보 약 1분) 안내 반영
 - 2027년 표어 `“행복한 성도가 되자”(살전 5:16–18)` — 교회비전 `motto` 패널과 이번 주 주보 교회 소식에 반영됨(연도가 바뀌면 `motto` 패널을 새해 표어로 바꿉니다)
 - 이번 주 주보 — 실제 `2026년 12월 27일` 주보(제7권 379호 · 송년주일) 반영: 오전예배 11:00 `요한계시록 22:20–21` “한해의 문을 닫으며”, 오후예배 13:30 `데살로니가전서 3:8–10` ‘성도가 사는 재미’(찬송 88장), 오전 순서 15항목, 교회 소식 6줄. 헌금자 명단·건강·병명 기도제목·성도 실명·기업 상호·선교사 실명·구 주소 기준 차량운행시간표는 제외
 - 교회 연혁 추가 연도와 문구(`#history` 타임라인)
@@ -80,4 +81,4 @@
 - `index.html` — 홈페이지 본문 (Google Fonts Hahmlet + jsDelivr Pretendard 불러옴, SEO 메타·JSON-LD 포함)
 - `robots.txt` · `sitemap.xml` — 검색엔진용 (사이트맵: https://yeil-church.pages.dev/sitemap.xml)
 - `.nojekyll` — GitHub Pages가 Jekyll 처리 없이 올린 파일을 그대로 서빙하도록 두는 빈 파일 (지우지 마세요)
-- `assets/` — `hero.jpg`, `gallery-1.jpg`(절기예배), `gallery-2.jpg`(가족행사), `gallery-3.jpg`(교제·나눔), `people/`(섬기는 분들 사진), `kosin-emblem.svg`, `kosin-favicon.svg`, `kosin-logo-official-header.gif`, `bulletin/`
+- `assets/` — `hero.jpg`, `gallery-1.jpg`(절기예배), `gallery-2.jpg`(가족행사), `gallery-3.jpg`(교제·나눔), `map-yeil.png`(오시는 길 지도), `people/`(섬기는 분들 사진), `kosin-emblem.svg`, `kosin-favicon.svg`, `kosin-logo-official-header.gif`, `bulletin/`
